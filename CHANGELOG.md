@@ -2,6 +2,16 @@
 
 所有版本变更遵循 [Semantic Versioning](https://semver.org/)。
 
+## [0.1.1] - 2026-12-01 · T56 追加：品牌资源 / qrc / 暗色主题
+
+- **PyPI 0.1.0 已由 CSA 发布成功**，本版为重发备料（README 与图片需在 PyPI 重新上传后才能更新）。
+- `resources/icons/`：新增 `nova-kiosk-logo.svg`（横排徽标）、`nova-kiosk-mark.svg`（方形应用标记）两份 SVG 法源；由 `make_icons.py` 派生 1280×400 PNG、512×512 PNG 与 16/24/32/48/64/128/256 多尺寸 ICO，派生文件禁手改。
+- `resources/resources_rc.qrc` 编译为 `src/novaos/resources_rc.py`；`app.py` import 注册资源，经 `QIcon` 设置应用图标并设 Windows `AppUserModelID`（坑位 84）。
+- `qml/main.qml`：`Image` 走 `qrc:/nova_kiosk/icons/*`；启动即 `NovaTheme.setDark(true)`，窗口底色取 `NovaTheme.page`，文本改 `primaryText` / `textColor`；`app.py` 同步 `DwmSetWindowAttribute(DWMWA_USE_IMMERSIVE_DARK_MODE)` 使 Windows 原生标题栏随暗色（坑位 86）。离屏实跑验证背景 `#121216`、qrc 徽标加载成功。
+- 修正 `init_nova(engine)` 调用：冻结面 1.14.0 为单引擎签名，原无参调用在真实 `[kiosk]` 环境会抛 `TypeError`。
+- 双语 README 按徽标 + 能力一览 + 事实边界重排；徽标用绝对 raw 链接（PyPI 会剥离相对图片路径）。
+- 静态门禁新增 qrc / 图标 / 暗色主题断言；ruff、pytest、`qmllint`、`build`、`twine check`、wheel 安装校验全跑。
+
 ## [0.1.0] - 2026-12-01 · T56 NovaOS P0 软件落地
 
 ### 阻塞项校准

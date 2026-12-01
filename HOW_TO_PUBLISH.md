@@ -7,6 +7,7 @@
 - PyPI 上的 `novaos` **已被他人占用**（0.1.0，2026-03-03，另一作者），不可发布。
 - 本仓分发名为 **`nova-kiosk`**，GitHub 仓库名仍为 `NovaOS`，import 包名仍为 `novaos`。
 - 命令入口为 `nova-kiosk`（避免与他包 CLI 撞名）；`python -m novaos` 亦可用。
+- **0.1.0 已发布成功**。PyPI 页面只读发布时的 README 与图片，本地改动（徽标 / qrc / 暗色主题）须发 **0.1.1** 才会在 PyPI 生效。
 
 ## 1. PyPI 侧一次性绑定
 
@@ -32,11 +33,18 @@ nova-kiosk --simulate --slots 500 --ticks 5
 
 口径：静态门禁 + 子集；不把 `EXIT=1` 说成全绿，不强算全库 pytest。
 
+改图中资源须先派生、再编译，禁止手改派生文件：
+
+```bash
+python resources/icons/make_icons.py
+cd resources && pyside6-rcc resources_rc.qrc -o ../src/novaos/resources_rc.py
+```
+
 ## 3. 发版
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 或在 GitHub Actions 页面手动触发 `publish.yml`。工作流会构建、执行 `twine check`、再以 OIDC 免密发布。

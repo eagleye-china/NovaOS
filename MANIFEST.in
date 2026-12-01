@@ -1,0 +1,5 @@
+include LICENSE
+include README.md README_zh.md
+include CHANGELOG.md THIRD_PARTY_NOTICES.md HOW_TO_PUBLISH.md
+recursive-include resources *.qrc *.svg *.png *.ico *.py
+recursive-include docs *.md

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Nova Kiosk 应用图标">
+  <title>Nova Kiosk · 应用图标</title>
+  <desc>方形深色底：Kiosk 屏幕内嵌六格槽位矩阵，青蓝双色描边，底部支架。与 nova-kiosk-logo.svg 同一法源语言。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1428"/>
+      <stop offset="100%" stop-color="#1B3562"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2EE6D6"/>
+      <stop offset="100%" stop-color="#2E6BE6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#2EE6D6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2EE6D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="4" y="4" width="504" height="504" rx="112" fill="url(#bg)" stroke="url(#edge)" stroke-width="8"/>
+  <circle cx="256" cy="228" r="176" fill="url(#glow)"/>
+
+  <rect x="88" y="96" width="336" height="256" rx="30" fill="#0F1E3D" stroke="url(#edge)" stroke-width="12"/>
+  <g fill="#2EE6D6">
+    <rect x="126" y="134" width="66" height="66" rx="14"/>
+    <rect x="223" y="134" width="66" height="66" rx="14" fill="#3E9BE8"/>
+    <rect x="320" y="134" width="66" height="66" rx="14"/>
+    <rect x="126" y="231" width="66" height="66" rx="14" fill="#3E9BE8"/>
+    <rect x="223" y="231" width="66" height="66" rx="14"/>
+    <rect x="320" y="231" width="66" height="66" rx="14" fill="#3E9BE8"/>
+  </g>
+  <path d="M 256 352 L 256 400" stroke="#EAF2FF" stroke-width="20" stroke-linecap="round"/>
+  <path d="M 184 404 L 328 404" stroke="#EAF2FF" stroke-width="20" stroke-linecap="round"/>
+</svg>

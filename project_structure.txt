@@ -1,21 +1,31 @@
-NovaOS/                                  # GitHub 仓库 NovaOS；PyPI 分发名 nova-kiosk
+NovaOS/                                  # GitHub 仓库 NovaOS；PyPI 分发名 nova-kiosk（0.1.1 备料）
 ├── pyproject.toml                       # 零核心依赖 + kiosk/gateway/all extras；CLI nova-kiosk
-├── README.md / README_zh.md             # 双语产品定位、三条铁律、验收边界
-├── THIRD_PARTY_NOTICES.md               # LGPL 路径 / 依赖许可 / 不越权 Qt 授权
-├── HOW_TO_PUBLISH.md                    # OIDC Trusted Publishing + 发布前自检
-├── CHANGELOG.md                         # 0.1.0 T56 落地记录
+├── MANIFEST.in                          # sdist 纳入 SVG / PNG / ICO / qrc 法源
+├── README.md / README_zh.md             # 双语徽标 + 能力一览 + 三条铁律 + 验收边界
+├── THIRD_PARTY_NOTICES.md               # LGPL 路径 / 依赖许可 / 原创图标声明 / 不越权 Qt 授权
+├── HOW_TO_PUBLISH.md                    # OIDC Trusted Publishing + 资源派生重编译 + 自检
+├── CHANGELOG.md                         # 0.1.1 品牌资源 / qrc / 暗色；0.1.0 T56 落地记录
 ├── LICENSE                              # MIT（自有代码）
 ├── docs/
 │   └── NovaOS-企业级旗舰封版方案-合并可落地-v2.0.0.md   # 唯一现行基线（18 章 / C1–C10 / D1–D9）
+├── resources/
+│   ├── resources_rc.qrc                 # qrc 清单：prefix /nova_kiosk/icons
+│   └── icons/
+│       ├── nova-kiosk-logo.svg          # 横排徽标 · SVG 唯一法源
+│       ├── nova-kiosk-mark.svg          # 方形应用标记 · SVG 唯一法源
+│       ├── make_icons.py                # 派生脚本：QtSvg 渲染 + Pillow 封装 ICO
+│       ├── nova-kiosk-logo.png          # 派生 1280×400（README / QML 顶栏）
+│       ├── nova-kiosk-mark.png          # 派生 512×512（QML / 图标回退）
+│       └── nova-kiosk.ico               # 派生 16/24/32/48/64/128/256 多尺寸应用图标
 ├── .github/
 │   ├── FUNDING.yml                      # 低调赞助（scaffold 生成）
 │   └── workflows/publish.yml            # tag 触发 + twine check + OIDC 发布
-├── tests/                               # 39 项：安全/配置/告警/审计/总线/网关/CLI/静态门禁
+├── tests/                               # 47 项：安全/配置/告警/审计/总线/网关/CLI/静态门禁
 └── src/novaos/                          # import 名保持 novaos
     ├── __init__.py                      # __version__（分发元数据优先）
     ├── __main__.py                      # python -m novaos
     ├── main.py                          # scaffold 入口转发
-    ├── constants.py                     # 冻结面 URI / 禁用模块 / 安全口径
+    ├── constants.py                     # 冻结面 URI / 禁用模块 / 安全口径 / 回退版本
     ├── config.py                        # KioskConfig + 启动期校验（禁 auto_control）
     ├── models.py                        # SlotReading / Alarm / CommandIntent / Confirmation
     ├── safety.py                        # 三条铁律闸门 + 断连冻结
@@ -24,5 +34,6 @@ NovaOS/                                  # GitHub 仓库 NovaOS；PyPI 分发名
     ├── alarm.py                         # 三级告警 + 防抖 + 人工 ack
     ├── audit.py                         # SQLite WAL 审计留痕
     ├── cli.py                           # --version / --check / --simulate / --kiosk
-    ├── app.py                           # Qt 启动器（惰性依赖 + context property 强引用）
-    └── qml/main.qml                     # 单窗口 + StackView 三角色 + 冻结面真实 URI
+    ├── app.py                           # Qt 启动器 + qrc 注册 + QIcon/AppID + DWM 暗标题栏
+    ├── resources_rc.py                  # qrc 编译产物（禁手改，改 SVG 后重编译）
+    └── qml/main.qml                     # 单窗口 + 暗色主题 + qrc 徽标 + 三角色 + 冻结面 URI

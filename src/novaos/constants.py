@@ -5,7 +5,7 @@
 """
 
 DISTRIBUTION_NAME = "nova-kiosk"
-FALLBACK_VERSION = "0.1.0"
+FALLBACK_VERSION = "0.1.1"
 
 # 冻结面真实模块 URI。NovaKioskShell 只是文档称谓，不作为类型引用。
 QML_MODULES: tuple[str, ...] = (

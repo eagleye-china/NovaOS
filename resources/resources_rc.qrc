@@ -1,0 +1,15 @@
+<RCC>
+  <!-- Nova OS · Kiosk Qt 资源清单。
+       源：icons/（两份 SVG 为唯一法源；PNG / ICO 由 icons/make_icons.py 派生）
+       编译：cd resources && pyside6-rcc resources_rc.qrc -o ../src/novaos/resources_rc.py
+       引用：qrc:/nova_kiosk/icons/<name> 或 :/nova_kiosk/icons/<name>
+       运行时：字节由 src/novaos/resources_rc.py 注册进 Qt 资源系统，走内存、不读磁盘。
+       编译产物禁手改；改 SVG 后须先 make_icons.py 派生，再重编译 qrc。 -->
+  <qresource prefix="/nova_kiosk">
+    <file alias="icons/nova-kiosk-logo.svg">icons/nova-kiosk-logo.svg</file>
+    <file alias="icons/nova-kiosk-logo.png">icons/nova-kiosk-logo.png</file>
+    <file alias="icons/nova-kiosk-mark.svg">icons/nova-kiosk-mark.svg</file>
+    <file alias="icons/nova-kiosk-mark.png">icons/nova-kiosk-mark.png</file>
+    <file alias="icons/nova-kiosk.ico">icons/nova-kiosk.ico</file>
+  </qresource>
+</RCC>

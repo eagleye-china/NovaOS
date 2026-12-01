@@ -5,6 +5,7 @@
 ## 1. 本包
 
 - `nova-kiosk` 自有代码：MIT License，见 `LICENSE`。
+- `resources/icons/` 品牌徽标与应用图标：本项目原创 SVG（`nova-kiosk-logo.svg` / `nova-kiosk-mark.svg`），PNG / ICO 为其派生；未使用第三方图库素材或字体文件。
 
 ## 2. 运行时依赖
 
