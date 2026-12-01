@@ -1,0 +1,62 @@
+# ==========================================================
+# Nova OS · 工业 Kiosk 运行时（P0 可发布形态）
+# 分发名 nova-kiosk（PyPI "novaos" 已被他人占用）
+# GitHub 仓库名仍为 NovaOS，import 包名仍为 novaos
+# ==========================================================
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova-kiosk"
+version = "0.1.0"
+description = "Nova OS: industrial Qt Quick Kiosk runtime and data-plane gateway (P0)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{ name = "eagleye-china", email = "zdt168@sina.cn" }]
+keywords = ["qt", "pyside6", "qml", "kiosk", "industrial-hmi", "opcua", "modbus"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Human Machine Interfaces",
+]
+# 核心运行时零强制依赖：pip install 在任何环境均可成功。
+# 图形栈 / 工业协议栈按场景以 extras 安装，避免把 Qt / ZeroMQ 强加给纯逻辑用户。
+dependencies = []
+
+[project.optional-dependencies]
+kiosk = ["PySide6>=6.6", "pyside-nova>=1.11"]
+gateway = ["pyzmq>=25", "pymodbus>=3.6", "asyncua>=1.1"]
+all = ["PySide6>=6.6", "pyside-nova>=1.11", "pyzmq>=25", "pymodbus>=3.6", "asyncua>=1.1"]
+
+[project.scripts]
+nova-kiosk = "novaos.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/eagleye-china/NovaOS"
+Repository = "https://github.com/eagleye-china/NovaOS"
+Issues = "https://github.com/eagleye-china/NovaOS/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+novaos = ["qml/*.qml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["N802", "E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
